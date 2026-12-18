@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVZCLIPS AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b14;color:#f5f7ff;font:16px system-ui,-apple-system,Arial}header{padding:22px 18px;border-bottom:1px solid #28334a;font-weight:900;font-size:24px;letter-spacing:1px}header span{color:#28d7e5}main{max-width:760px;margin:28px auto;padding:0 16px}.hero h1{font-size:34px;margin:0 0 8px}.hero p,.muted{color:#9eabc0}.panel{background:#121b2b;border:1px solid #2b3851;border-radius:16px;padding:18px;margin-top:18px}label{display:block;margin:14px 0 6px;color:#cbd5e5;font-size:14px}input{width:100%;padding:13px;border-radius:10px;border:1px solid #35435d;background:#080f1c;color:white}button{border:0;border-radius:10px;background:#7258f5;color:white;padding:13px 16px;font-weight:800;width:100%;margin-top:14px;font-size:15px}button.alt{background:#26344b}video{width:100%;margin-top:14px;border-radius:12px;background:#03060c;max-height:420px}.notice{border-left:3px solid #28d7e5;padding:10px 12px;background:#0b1422;color:#c5d2e5;border-radius:6px;font-size:13px;margin-top:14px}.status{color:#28d7e5;font-size:13px;margin-top:10px}footer{color:#7f8da4;font-size:12px;margin:24px 0}
+</style>
+</head>
+<body>
+<header>DVZ<span>CLIPS</span> <small style="font-size:12px;color:#9eabc0">AI STUDIO</small></header>
+<main>
+<section class="hero"><h1>Transforme lives em clips.</h1><p>Prepare vídeos verticais para TikTok, Reels e Shorts.</p></section>
+<section class="panel">
+<h2>1. Adicione a transmissão</h2>
+<label for="live">Link da live ou VOD</label>
+<input id="live" type="url" placeholder="Cole aqui o link da Twitch, YouTube ou outra plataforma">
+<div class="notice">O link é salvo apenas nesta tela. A análise automática por IA ainda precisa de um servidor conectado e de acesso permitido ao vídeo.</div>
+<label for="videoFile">Ou envie um vídeo do seu iPhone</label>
+<input id="videoFile" type="file" accept="video/*">
+<video id="preview" controls playsinline hidden></video>
+<div class="status" id="status">Nenhum vídeo selecionado.</div>
+</section>
+<section class="panel">
+<h2>2. Preparar os cortes</h2>
+<p class="muted">O objetivo do DVZCLIPS AI é encontrar até 10 momentos, gerar legendas e preparar vídeos verticais 9:16.</p>
+<button id="analyze" type="button">Analisar live com IA</button>
+<div class="status" id="aiStatus" aria-live="polite"></div>
+<div class="notice">Esta versão é a base visual do site. O botão informa o estado da integração; ele não inventa cortes nem finge analisar uma live.</div>
+</section>
+<footer>DVZCLIPS • Use somente vídeos que você tenha autorização para editar e publicar.</footer>
+</main>
+<script>
+const input=document.getElementById('videoFile'), preview=document.getElementById('preview'), status=document.getElementById('status');
+let currentUrl='';
+input.addEventListener('change',()=>{
+ const f=input.files&&input.files[0]; if(!f)return;
+ if(currentUrl)URL.revokeObjectURL(currentUrl);
+ currentUrl=URL.createObjectURL(f);preview.src=currentUrl;preview.hidden=false;
+ status.textContent='Vídeo carregado: '+f.name;
+});
+document.getElementById('analyze').addEventListener('click',()=>{
+ const link=document.getElementById('live').value.trim();
+ const ai=document.getElementById('aiStatus');
+ if(!link&&!input.files.length){ai.textContent='Cole um link ou envie um vídeo primeiro.';return;}
+ ai.textContent='A interface recebeu seu conteúdo, mas a análise por IA ainda não está conectada. É necessário configurar o servidor e a integração de processamento.';
+});
+</script>
+</body>
+</html>
